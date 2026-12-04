@@ -106,20 +106,10 @@
   .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
   .hero-scrim{position:absolute;inset:0;background:var(--hero-scrim)}
   .hero-in{position:relative;padding:84px 0 72px;max-width:760px}
-  /* kinetic hero entrance — masked line reveals, staggered */
-  @keyframes lineUp{from{transform:translateY(14px)}to{transform:none}}
-  @keyframes fadeUp{from{transform:translateY(8px)}to{transform:none}}
-  .hero-tag,.hero h1 .hline,.hero p.lede,.hero p.sub,.hero-ctas,.hero-facts{animation:lineUp .9s cubic-bezier(.22,.61,.36,1) both}
-  .hero-tag{animation-delay:.05s}
-  .hero h1 .hline{display:block;overflow:hidden}
-  .hero h1 .hline:nth-child(1){animation-delay:.12s}
-  .hero h1 .hline:nth-child(2){animation-delay:.24s}
-  .hero h1 .hline:nth-child(3){animation-delay:.36s}
-  .hero p.lede{animation-delay:.5s}
-  .hero p.sub{animation-delay:.6s}
-  .hero-ctas{animation-delay:.72s}
-  .hero-facts{animation-delay:.84s}
-  .hero-scrollcue{display:flex;align-items:center;gap:12px;margin-top:38px;color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;animation:fadeUp .9s .95s both}
+  /* No entrance animation on hero content — text and the hero image render
+     at full sharpness from the first frame, never mid-fade or mid-slide. */
+  .hero h1 .hline{display:block}
+  .hero-scrollcue{display:flex;align-items:center;gap:12px;margin-top:38px;color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase}
   .hero-scrollcue i{display:block;width:56px;height:1px;background:var(--gold-deep);position:relative;overflow:hidden}
   .hero-scrollcue i::after{content:"";position:absolute;inset:0;background:var(--gold-bright);animation:cueSlide 2.2s ease-in-out infinite}
   @keyframes cueSlide{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
@@ -240,13 +230,12 @@
   .progress .seg.done{background:var(--gold)}
   .gate-steps{padding:12px 30px 30px;display:grid;gap:14px}
   .gstep{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line-soft);border-radius:10px;padding:19px;background:var(--bg-2)}
-  .gstep.locked{opacity:1}
-  .gstep.locked .gstep-body h3{color:var(--ink)}
-  .gstep.locked .gstep-body p{color:var(--muted)}
+  /* All three steps are always shown at full brightness — steps 2 and 3 are
+     never dimmed or greyed out, locked or not. */
   .gstep .tick{
     flex:none;width:34px;height:34px;border-radius:50%;
-    border:2px solid var(--line);display:flex;align-items:center;justify-content:center;
-    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.9rem;color:var(--muted);
+    border:2px solid #6b4a26;display:flex;align-items:center;justify-content:center;
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:.9rem;color:var(--ink);
     background:var(--surface);
   }
   .gstep.done .tick{border-color:var(--gold);background:var(--gold-bg);color:var(--gold-bright)}
@@ -276,8 +265,8 @@
   }
   .plan{transition:transform .3s cubic-bezier(.22,.61,.36,1),border-color .3s,box-shadow .3s}
   .plan:hover{transform:translateY(-6px);border-color:var(--gold-deep);box-shadow:0 22px 44px rgba(0,0,0,.65)}
-  .plan.best{border:2px solid var(--gold);background:linear-gradient(180deg,#2b1a08,#180b06);transform:scale(1.02);animation:bestGlow 3.2s ease-in-out infinite}
-  .plan.best:hover{transform:scale(1.02) translateY(-6px)}
+  .plan.best{border:2px solid var(--gold);background:linear-gradient(180deg,#2b1a08,#180b06);animation:bestGlow 3.2s ease-in-out infinite}
+  .plan.best:hover{transform:translateY(-6px)}
   @keyframes bestGlow{0%,100%{box-shadow:0 0 0 rgba(233,181,88,0),var(--shadow)}50%{box-shadow:0 0 34px rgba(233,181,88,.28),var(--shadow)}}
   .plan .badge{
     position:absolute;top:-14px;left:20px;
@@ -425,14 +414,11 @@
   .topbar.scrolled{background:rgba(8,4,4,.97);box-shadow:0 12px 32px rgba(0,0,0,.65)}
   .topbar.scrolled .topbar-in{padding-top:5px;padding-bottom:5px}
   .navlinks a.active{background:var(--surface-2);color:var(--gold-bright)}
-  /* Content is always fully visible and sharp — no opacity hiding, no blur.
-     Scroll reveal is movement-only: a tiny slide that never dims or softens text. */
-  .js-reveal .reveal{opacity:1 !important;transform:translateY(10px);transition:transform .45s cubic-bezier(.22,.61,.36,1)}
-  .js-reveal .reveal.in{opacity:1 !important;transform:none}
-  @media print{ .js-reveal .reveal{opacity:1 !important;transform:none !important} }
+  /* Content is always fully visible and sharp — no scroll reveal, no
+     transforms, no opacity hiding, no blur, on any element, ever. */
   .hero-bg{will-change:auto}
   /* HD guard — nothing on the page may blur or dim content */
-  body,section,div,span,p,h1,h2,h3,a,button{filter:none}
+  body,section,div,span,p,h1,h2,h3,a,button,img,video{filter:none !important;backdrop-filter:none !important}
   img{image-rendering:auto}
   .giveaway .goalbar i{transition:width 1.4s cubic-bezier(.22,.61,.36,1)}
 
@@ -479,11 +465,9 @@
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
-    .js-reveal .reveal{opacity:1;transform:none;transition:none}
     .buybar{transition:none}
     .giveaway .goalbar i{transition:none}
     .marquee-track{animation:none}
-    .hero-tag,.hero h1 .hline,.hero p.lede,.hero p.sub,.hero-ctas,.hero-facts,.hero-scrollcue{animation:none}
     .plan.best{animation:none}
     .hero-scrollcue i::after{animation:none}
   }
@@ -668,18 +652,18 @@
             </div>
           </div>
 
-          <div class="gstep locked" id="gstep2">
+          <div class="gstep" id="gstep2">
             <div class="tick" aria-hidden="true">2</div>
             <div class="gstep-body">
               <h3>Verify with the bot</h3>
               <p>Once you've joined, tap below — it opens the bot straight at the subscription check. If you're a member, the bot sends the file; if not, it shows you the join link.</p>
-              <a class="btn btn-red disabled" id="verifyBtn" href="https://t.me/roslegacheat_bot?start=verify" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">
+              <a class="btn btn-red" id="verifyBtn" href="https://t.me/roslegacheat_bot?start=verify" target="_blank" rel="noopener">
                 Verify in @roslegacheat_bot
               </a>
             </div>
           </div>
 
-          <div class="gstep locked" id="gstep3">
+          <div class="gstep" id="gstep3">
             <div class="tick" aria-hidden="true">3</div>
             <div class="gstep-body">
               <h3>Receive the file, then grab a key</h3>
@@ -1024,22 +1008,25 @@
       gstep1.classList.remove('active');
       gstep1.classList.add('done');
       gstep1.querySelector('.tick').innerHTML = '&#10003;';
-      gstep2.classList.remove('locked');
       gstep2.classList.add('active');
-      verifyBtn.classList.remove('disabled');
-      verifyBtn.removeAttribute('aria-disabled');
-      verifyBtn.removeAttribute('tabindex');
       setStatus('<strong>Step 1 opened.</strong> Tap <strong>Join</strong> in Telegram, then come back here and tap <strong>Verify</strong> in step 2 — the bot will confirm your membership and send the file.');
     });
 
     verifyBtn.addEventListener('click', function () {
-      if (!joined) return;
+      if (!joined) {
+        /* Verify works even if the Join button wasn't tapped first — the
+           steps are never locked or dimmed, so just mark step 1 done too. */
+        joined = true;
+        seg1.classList.add('on');
+        gstep1.classList.remove('active');
+        gstep1.classList.add('done');
+        gstep1.querySelector('.tick').innerHTML = '&#10003;';
+      }
       seg2.classList.add('on');
       seg3.classList.add('done');
       gstep2.classList.remove('active');
       gstep2.classList.add('done');
       gstep2.querySelector('.tick').innerHTML = '&#10003;';
-      gstep3.classList.remove('locked');
       gstep3.classList.add('done');
       gstep3.querySelector('.tick').innerHTML = '&#10003;';
       setStatus('<strong>Verifying in the bot.</strong> The bot is checking your channel membership now. If you\'re subscribed, it sends the file to you in Telegram — then pick a license key below to activate it. Not a member yet? The bot will show you the join link.');
@@ -1082,20 +1069,17 @@
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var hasIO = 'IntersectionObserver' in window;
 
-    /* ---- scroll progress, topbar state, hero parallax ---- */
+    /* ---- scroll progress + topbar state (no parallax: the hero image is
+       never scaled or shifted, so it always renders at full sharpness) ---- */
     var progress = document.getElementById('scrollProgress');
     var topbar = document.querySelector('.topbar');
     var hero = document.querySelector('.hero');
-    var heroBg = document.querySelector('.hero-bg');
     var ticking = false;
     function onScroll() {
       var y = window.scrollY || window.pageYOffset;
       var max = document.documentElement.scrollHeight - window.innerHeight;
       if (progress) progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
       if (topbar) topbar.classList.toggle('scrolled', y > 24);
-      if (heroBg && hero && !reduceMotion && y < hero.offsetHeight) {
-        heroBg.style.transform = 'translateY(' + (y * 0.22) + 'px) scale(1.12)';
-      }
       ticking = false;
     }
     window.addEventListener('scroll', function () {
@@ -1112,35 +1096,10 @@
       el.appendChild(s);
     });
 
-    /* ---- reveal on scroll: movement-only. Content is always fully opaque
-       and sharp with or without JS — the .reveal class only slides an
-       element 10px, it never changes opacity or applies any blur/filter,
-       so nothing can ever get stuck dimmed or blurry again ---- */
-    var revealEls = document.querySelectorAll('.pinned, .feat-top, .safe-chip, .feat, .step, .gate, .plan, .pay-note, .factcard, .giveaway, .faq details, .contact, .sec-head, .buy-panel, .sec-index, .marquee, .proof-empty, .proof-step');
-    if (hasIO && !reduceMotion) {
-      document.documentElement.classList.add('js-reveal');
-      var counts = new Map();
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-      var vh = window.innerHeight || 800;
-      revealEls.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.top < vh * 0.92) return; /* already on screen — never hide it */
-        el.classList.add('reveal');
-        var p = el.parentNode;
-        var n = counts.get(p) || 0;
-        counts.set(p, n + 1);
-        el.style.transitionDelay = Math.min(n * 60, 360) + 'ms';
-        io.observe(el);
-      });
-      /* safety net: nothing stays hidden */
-      setTimeout(function () {
-        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
-      }, 4000);
-    }
+    /* ---- no scroll reveal: every section is rendered in place at full
+       opacity and full sharpness from page load. Nothing is transformed,
+       faded, or hidden waiting to be scrolled into view, so nothing can
+       ever appear dimmed or blurry. ---- */
 
     /* ---- giveaway goal bar fills when scrolled into view ---- */
     var goalFill = document.querySelector('.giveaway .goalbar i');
